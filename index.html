@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obaly CD a DVD</title>
+    <style>
+        /* Moderní reset a základní nastavení */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Kontejner pro vycentrování a responzivitu */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            min-height: 50vh;
+        }
+
+        /* Navigace - tlačítko Zpět */
+        header {
+            margin-bottom: 30px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #e2e6ea;
+            color: #495057;
+        }
+
+        /* Nadpisy a texty */
+        h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #e9ecef;
+            margin: 20px 0;
+            border-radius: 2px;
+        }
+
+        p.description {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* Zobrazení Views a animace */
+        .view {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mřížka pro složky (Home zobrazení) */
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .folder-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 30px;
+            text-decoration: none;
+            color: #2b3440;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .folder-btn:hover {
+            border-color: #3b82f6;
+            background: #f0f7ff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .folder-icon {
+            width: 64px;
+            height: 64px;
+            color: #3b82f6;
+        }
+
+        /* Obrázky obalů */
+        .cover-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Responzivita pro menší telefony */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .folder-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="https://nts-windows-tools.github.io/cddvdadmin/" class="btn-back">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Zpět
+            </a>
+        </header>
+
+        <main>
+            <section id="view-cd" class="view">
+                <h1>Obal (logo papír) CD</h1>
+                <hr>
+                <p class="description">Jde o ten papír s nápisem CD-R, co je za obálkou na CD:</p>
+                <img src="cd1.png" alt="Obal CD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek cd.png nebyl nalezen.</p>');">
+                <br></br>
+                <img src="cd2.png" alt="Obal CD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek cd.png nebyl nalezen.</p>');">
+                <br></br>
+                <img src="cd3.png" alt="Obal CD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek cd.png nebyl nalezen.</p>');">
+                <br></br>
+                <img src="cd4.png" alt="Obal CD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek cd.png nebyl nalezen.</p>');">
+            </section>
+
+            <section id="view-dvd" class="view">
+                <h1>Obal (logo papír) DVD</h1>
+                <hr>
+                <p class="description">Jde o ten papír s nápisem DVD-R, co je za obálkou na DVD:</p>
+                <img src="dvd1.jpg" alt="Obal DVD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek dvd.png nebyl nalezen.</p>');">
+                <br></br>
+                <img src="dvd2.jpg" alt="Obal DVD" class="cover-image" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:red\'>Chyba: Obrázek dvd.png nebyl nalezen.</p>');">
+            </section>
+
+            <section id="view-home" class="view">
+                <h1>Obal (logo papír) CD / DVD</h1>
+                <div class="folder-grid">
+                    <a href="#cd" class="folder-btn">
+                        <svg class="folder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        #cd
+                    </a>
+                    <a href="#dvd" class="folder-btn">
+                        <svg class="folder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        #dvd
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function updateView() {
+            // Získání hodnoty za # z URL (např. "#cd")
+            const hash = window.location.hash.toLowerCase();
+
+            // Skrytí všech sekcí odstraněním třídy 'active'
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+
+            // Vyhodnocení, kterou sekci zobrazit
+            if (hash === '#cd') {
+                document.getElementById('view-cd').classList.add('active');
+            } else if (hash === '#dvd') {
+                document.getElementById('view-dvd').classList.add('active');
+            } else {
+                // Výchozí případ (žádný #, nebo něco neznámého)
+                document.getElementById('view-home').classList.add('active');
+            }
+        }
+
+        // Spustit funkci při prvním načtení stránky
+        window.addEventListener('DOMContentLoaded', updateView);
+
+        // Spustit funkci při každé změně hashe v URL
+        window.addEventListener('hashchange', updateView);
+    </script>
+</body>
+</html>
